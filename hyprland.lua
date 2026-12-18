@@ -12,6 +12,15 @@ qw_popup_rule = hl.window_rule({
 })
 qw_popup_rule:set_enabled(false)
 
+-- pinned, or Hyprland leaves the popup invisible once you've switched workspaces with it open
+qw_popup_look = hl.window_rule({
+    name = "qw-popup-look",
+    match = { class = "com.anthropic.Claude", float = true },
+    pin = true,
+    no_blur = true,
+    no_shadow = true,
+})
+
 hl.on("hyprland.start", function()
     hl.exec_cmd([[qw-bridge 2>"$XDG_RUNTIME_DIR/qw-bridge.log"]])
 end)

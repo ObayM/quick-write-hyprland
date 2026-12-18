@@ -12,7 +12,7 @@ The only keys passed on to X11 are the trigger, Escape and anything pressed in t
 
 **The text.** Quick write looks for a text field over AT-SPI. Most Wayland apps don't expose one, so it gives up on typing and copies the dictation to the clipboard. The bridge watches for Claude Desktop taking the X11 clipboard right after a dictation, puts that text on the Wayland clipboard, sends Ctrl+V through `ydotool`, and restores your previous clipboard 1.5 seconds later.
 
-**The popup.** Hyprland gives quick write's popup keyboard focus every time it appears, which pulls focus away from the app you're dictating into. The bridge switches on a window rule that blocks that while you dictate and switches it off 15 seconds after. If quick write ends up with nothing to type, it shows a card with a Copy button instead, so the bridge turns the rule off as soon as it's clear no text is coming and lets you click it.
+**The popup.** Hyprland gives quick write's popup keyboard focus every time it appears, which pulls focus away from the app you're dictating into. The bridge switches on a window rule that blocks that while you dictate and switches it off 15 seconds after. If quick write ends up with nothing to type, it shows a card with a Copy button instead, so the bridge turns the rule off as soon as it's clear no text is coming and lets you click it. A second rule pins the popup and turns off blur and shadow for it. Unpinned, Hyprland leaves it invisible once you've switched workspaces while it was still open, and the blur draws a dark box around what is really a small pill.
 
 ## When an update breaks it
 

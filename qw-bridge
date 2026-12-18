@@ -40,8 +40,12 @@ RUN = os.environ["XDG_RUNTIME_DIR"]
 HYPR = os.path.join(RUN, "hypr", os.environ["HYPRLAND_INSTANCE_SIGNATURE"])
 SPECIAL = "special:qw"
 POPUP_RULE = (
+    f"local popup = {{ class = '{CLAUDE_CLASS}', float = true }} "
+    # unpinned, Hyprland leaves the popup invisible once you've switched workspaces with it open. It's a small pill in a big see-through window, hence no blur
+    "if not qw_popup_look then qw_popup_look = hl.window_rule({ name = 'qw-popup-look', "
+    "match = popup, pin = true, no_blur = true, no_shadow = true }) end "
     "if not qw_popup_rule then qw_popup_rule = hl.window_rule({ name = 'qw-popup', "
-    f"match = {{ class = '{CLAUDE_CLASS}', float = true }}, no_initial_focus = true, no_focus = true }}) end "
+    "match = popup, no_initial_focus = true, no_focus = true }) end "
     "qw_popup_rule:set_enabled(%s)"
 )
 
