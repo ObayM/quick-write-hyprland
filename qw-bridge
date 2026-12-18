@@ -226,9 +226,6 @@ class Bridge:
     def send_state(self, keycode, state):
         return hypr_send(f"dispatch hl.dsp.send_key_state({{mods='', key='code:{keycode}', state='{state}', window='{self.addr}'}})")
 
-    def is_down(self, keycode):
-        return bool(self.d.query_keymap()[keycode // 8] & (1 << keycode % 8))
-
     def popup_rule(self, on):
         out = hypr("eval " + POPUP_RULE % ("true" if on else "false")).strip()
         if out != "ok":
@@ -277,8 +274,8 @@ class Bridge:
         self.rule_off = timer(15, self.popup_rule, False)
         timer(PASTE_WINDOW + 0.1, self.paste_timeout, self.paste_until)
         out = hypr_read(self.send_state(keycode, "up")).strip()
-        if self.is_down(keycode):
-            xtest.fake_input(self.d, X.KeyRelease, keycode)
+        # always: a press left down on the XTEST keyboard makes X drop every later one
+        xtest.fake_input(self.d, X.KeyRelease, keycode)
         self.d.sync()
         log("hold up", keycode, out)
 
