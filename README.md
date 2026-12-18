@@ -1,5 +1,9 @@
 # quick-write-hyprland
 
+
+https://github.com/user-attachments/assets/9c0778ee-d53c-4d80-917e-f9cb952b4f92
+
+
 Claude Desktop's quick write lets you hold a key, talk, and get the text typed at your cursor. On Linux it only works in X11 sessions, so I made it work in Wayland apps on Hyprland.
 
 Hold right shift in any app, talk, and let go. Double-tap goes hands-free (tap once to stop), and you can switch windows while you talk. Escape cancels. Terminals are opt-in.
